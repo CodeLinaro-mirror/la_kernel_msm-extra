@@ -353,8 +353,8 @@ static void wdsp_glink_notify_state(void *handle, const void *priv,
 	mutex_lock(&ch->mutex);
 	ch->channel_state = event;
 	if (event == GLINK_CONNECTED) {
-		dev_info(wpriv->dev, "%s: glink channel: %s connected\n",
-			__func__, ch->ch_cfg.name);
+		dev_info_ratelimited(wpriv->dev, "%s: glink channel: %s connected\n",
+				     __func__, ch->ch_cfg.name);
 
 		for (i = 0; i < ch->ch_cfg.no_of_intents; i++) {
 			dev_dbg(wpriv->dev, "%s: intent_size = %d\n", __func__,
@@ -380,7 +380,7 @@ static void wdsp_glink_notify_state(void *handle, const void *priv,
 		 * Don't use dev_dbg here as dev may not be valid if channel
 		 * closed from driver close.
 		 */
-		pr_info("%s: channel: %s disconnected locally\n",
+		pr_info_ratelimited("%s: channel: %s disconnected locally\n",
 			 __func__, ch->ch_cfg.name);
 		mutex_unlock(&ch->mutex);
 
@@ -388,7 +388,7 @@ static void wdsp_glink_notify_state(void *handle, const void *priv,
 		wake_up(&ch->ch_free_wait);
 		return;
 	} else if (event == GLINK_REMOTE_DISCONNECTED) {
-		pr_info("%s: remote channel: %s disconnected remotely\n",
+		pr_info_ratelimited("%s: remote channel: %s disconnected remotely\n",
 			 __func__, ch->ch_cfg.name);
 		/*
 		 * If remote disconnect happens, local side also has
@@ -1077,7 +1077,7 @@ static int wdsp_glink_release(struct inode *inode, struct file *file)
 		goto done;
 	}
 
-	dev_info(wpriv->dev, "%s: closing wdsp_glink driver\n", __func__);
+	dev_info_ratelimited(wpriv->dev, "%s: closing wdsp_glink driver\n", __func__);
 	if (wpriv->glink_state.handle)
 		glink_unregister_link_state_cb(wpriv->glink_state.handle);
 
