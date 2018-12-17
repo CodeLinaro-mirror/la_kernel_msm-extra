@@ -16,7 +16,13 @@ AUDIO_SELECT  := CONFIG_SND_SOC_SDM450=m
 endif
 
 ifeq ($(call is-board-platform-in-list,msm8909),true)
+ifeq ($(BOARD_USES_8909_BG), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_BG_8909=m
+else
+ifeq ($(BOARD_USES_AUDIO_DIG_CDC), true)
+AUDIO_SELECT  += CONFIG_SND_SOC_8909_DIG_CDC=m
+endif
+endif
 endif
 
 AUDIO_CHIPSET := audio
@@ -62,7 +68,6 @@ LOCAL_MODULE_PATH         := $(KERNEL_MODULES_OUT)
 include $(DLKM_DIR)/AndroidKernelModule.mk
 endif
 ###########################################################
-ifneq ($(call is-board-platform-in-list, msm8909),true)
 include $(CLEAR_VARS)
 LOCAL_MODULE              := $(AUDIO_CHIPSET)_pinctrl_wcd.ko
 LOCAL_MODULE_KBUILD_NAME  := pinctrl_wcd_dlkm.ko
@@ -70,7 +75,6 @@ LOCAL_MODULE_TAGS         := optional
 LOCAL_MODULE_DEBUG_ENABLE := true
 LOCAL_MODULE_PATH         := $(KERNEL_MODULES_OUT)
 include $(DLKM_DIR)/AndroidKernelModule.mk
-endif
 ###########################################################
 include $(CLEAR_VARS)
 LOCAL_MODULE              := $(AUDIO_CHIPSET)_swr.ko
