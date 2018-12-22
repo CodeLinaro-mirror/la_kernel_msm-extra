@@ -218,8 +218,8 @@ audio_platform-y := $(PLATFORM_OBJS)
 obj-$(CONFIG_SND_SOC_SDM450) += machine_dlkm.o
 machine_dlkm-y := $(MACHINE_OBJS)
 
-obj-$(CONFIG_SND_SOC_MSM8909) += machine_int_dlkm.o
-machine_int_dlkm-y := $(MACHINE_INT_OBJS)
+obj-$(CONFIG_SND_SOC_MSM8909) += audio_machine_int.o
+audio_machine_int-y := $(MACHINE_INT_OBJS)
 
 obj-$(CONFIG_SND_SOC_EXT_CODEC_8909) += machine_ext_dlkm.o
 machine_ext_dlkm-y := $(MACHINE_EXT_OBJS)
@@ -227,8 +227,8 @@ machine_ext_dlkm-y := $(MACHINE_EXT_OBJS)
 obj-$(CONFIG_SND_SOC_EXT_CODEC_SDM450) += machine_ext_dlkm.o
 machine_ext_dlkm-y := $(MACHINE_EXT_OBJS)
 
-obj-$(CONFIG_SND_SOC_BG_8909) += audio_machine_msm8909_bg.o
-audio_machine_msm8909_bg-y := $(MACHINE_OBJS)
+obj-$(CONFIG_SND_SOC_BG_8909) += audio_machine.o
+audio_machine-y := $(MACHINE_OBJS)
 
 obj-$(CONFIG_SND_SOC_MACHINE_SDM845) += machine_dlkm.o
 machine_dlkm-y := $(MACHINE_OBJS)

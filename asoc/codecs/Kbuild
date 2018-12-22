@@ -193,7 +193,6 @@ ifeq ($(KERNEL_BUILD), 1)
 	obj-y	+= wcd934x/
 	obj-y	+= sdm660_cdc/
 	obj-y	+= msm_sdw/
-	obj-y	+= msm_bg/
 endif
 # Module information used by KBuild framework
 obj-$(CONFIG_WCD9XXX_CODEC_CORE) += audio_wcd_core.o
@@ -202,8 +201,8 @@ audio_wcd_core-y := $(CORE_OBJS)
 obj-$(CONFIG_SND_SOC_WCD9XXX_V2) += audio_wcd9xxx.o
 audio_wcd9xxx-y := $(WCD9XXX_OBJS)
 
-obj-$(CONFIG_SND_SOC_WCD9335) += wcd9335_dlkm.o
-wcd9335_dlkm-y := $(WCD9335_OBJS)
+obj-$(CONFIG_SND_SOC_WCD9335) += audio_wcd9335.o
+audio_wcd9335-y := $(WCD9335_OBJS)
 
 obj-$(CONFIG_SND_SOC_WSA881X) += wsa881x_dlkm.o
 wsa881x_dlkm-y := $(WSA881X_OBJS)
@@ -222,6 +221,15 @@ wcd_spi_dlkm-y := $(SPI_OBJS)
 
 obj-$(CONFIG_SND_SOC_WCD_MBHC) += audio_mbhc.o
 audio_mbhc-y := $(MBHC_OBJS)
+
+ifeq ($(CONFIG_SND_SOC_BG_CODEC), m)
+	BG_CODEC_CDC_OBJS += msm_bg/bg_codec.o
+	BG_CODEC_CDC_OBJS += msm_bg/pktzr.o
+endif
+
+# Module information used by KBuild framework
+obj-$(CONFIG_SND_SOC_BG_CODEC) += audio_bg_codec.o
+audio_bg_codec-y := $(BG_CODEC_CDC_OBJS)
 
 obj-$(CONFIG_SND_SOC_MSM_HDMI_CODEC_RX) += hdmi_dlkm.o
 hdmi_dlkm-y := $(HDMICODEC_OBJS)

@@ -130,8 +130,8 @@ EXTRA_CFLAGS += -Wheader-guard
 endif
 
 # Module information used by KBuild framework
-obj-$(CONFIG_PINCTRL_WCD) += pinctrl_wcd_dlkm.o
-pinctrl_wcd_dlkm-y := $(PINCTRL_WCD_OBJS)
+obj-$(CONFIG_PINCTRL_WCD) += audio_pinctrl_wcd.o
+audio_pinctrl_wcd-y := $(PINCTRL_WCD_OBJS)
 
 obj-$(CONFIG_PINCTRL_LPI) += pinctrl_lpi_dlkm.o
 pinctrl_lpi_dlkm-y := $(PINCTRL_LPI_OBJS)
