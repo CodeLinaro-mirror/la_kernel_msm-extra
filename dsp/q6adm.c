@@ -2747,7 +2747,6 @@ int adm_open(int port_id, int path, int rate, int channel_mode, int topology,
 		if (this_adm.ec_ref_rx && (path != 1) &&
 		    (afe_get_port_type(tmp_port) == MSM_AFE_PORT_TYPE_TX)) {
 			open.endpoint_id_2 = this_adm.ec_ref_rx;
-			this_adm.ec_ref_rx = -1;
 		}
 
 		open.topology_id = topology;
