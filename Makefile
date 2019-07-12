@@ -12,6 +12,12 @@ include $(srctree)/techpack/audio/config/sdxpoorwillsauto.conf
 export
 endif
 
+ifeq ($(CONFIG_ARCH_MSM8909), y)
+include $(srctree)/techpack/audio/config/msm8909auto.conf
+export
+endif
+
+
 # Use USERINCLUDE when you must reference the UAPI directories only.
 USERINCLUDE     += \
                 -I$(srctree)/techpack/audio/include/uapi \
@@ -33,6 +39,11 @@ endif
 ifeq ($(CONFIG_ARCH_SDXPOORWILLS), y)
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/sdxpoorwillsautoconf.h
+endif
+
+ifeq ($(CONFIG_ARCH_MSM8909), y)
+LINUXINCLUDE    += \
+               -include $(srctree)/techpack/audio/config/msm8909autoconf.h
 endif
 
 obj-y += asoc/
