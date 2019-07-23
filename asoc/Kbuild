@@ -237,6 +237,9 @@ audio_machine_msm8909_bg-y := $(MACHINE_OBJS)
 obj-$(CONFIG_SND_SOC_8909_DIG_CDC) += audio_machine_digcdc.o
 audio_machine_digcdc-y := $(MACHINE_DIGCDC_OBJS)
 
+obj-$(CONFIG_SND_SOC_8909_DIG_CDC) += machine_digcdc_dlkm.o
+machine_digcdc_dlkm-y := $(MACHINE_DIGCDC_OBJS)
+
 obj-$(CONFIG_SND_SOC_MACHINE_SDM845) += machine_dlkm.o
 machine_dlkm-y := $(MACHINE_OBJS)
 

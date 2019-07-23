@@ -3,10 +3,8 @@
 # Assume no targets will be supported
 
 ifeq ($(strip $(AUDIO_FEATURE_ENABLED_DLKM_8909W)),true)
-ifeq ($(BOARD_USES_8909_BG), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_BG_8909=m
 AUDIO_SELECT  += CONFIG_SND_SOC_BG_CODEC=m
-endif
 endif
 
 AUDIO_CHIPSET := audio

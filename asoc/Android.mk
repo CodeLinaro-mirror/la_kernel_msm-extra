@@ -21,13 +21,8 @@ endif
 
 ifeq ($(strip $(AUDIO_FEATURE_ENABLED_DLKM_8909W)),true)
 TARGET := msm8909
-ifeq ($(BOARD_USES_8909_BG), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_BG_8909=m
-else
-ifeq ($(BOARD_USES_AUDIO_DIG_CDC), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_8909_DIG_CDC=m
-endif
-endif
 endif
 
 AUDIO_CHIPSET := audio
@@ -83,17 +78,25 @@ endif
 ###########################################################
 include $(CLEAR_VARS)
 ifeq ($(strip $(AUDIO_FEATURE_ENABLED_DLKM_8909W)),true)
-ifeq ($(BOARD_USES_8909_BG), true)
 LOCAL_MODULE              := $(AUDIO_CHIPSET)_machine_$(TARGET)_bg.ko
 else
 LOCAL_MODULE              := $(AUDIO_CHIPSET)_machine_$(TARGET).ko
-endif
 endif
 LOCAL_MODULE_KBUILD_NAME  := machine_dlkm.ko
 LOCAL_MODULE_TAGS         := optional
 LOCAL_MODULE_DEBUG_ENABLE := true
 LOCAL_MODULE_PATH         := $(KERNEL_MODULES_OUT)
 include $(DLKM_DIR)/AndroidKernelModule.mk
+###########################################################
+ifeq ($(strip $(AUDIO_FEATURE_ENABLED_DLKM_8909W)),true)
+include $(CLEAR_VARS)
+LOCAL_MODULE              := $(AUDIO_CHIPSET)_machine_$(TARGET).ko
+LOCAL_MODULE_KBUILD_NAME  := machine_digcdc_dlkm.ko
+LOCAL_MODULE_TAGS         := optional
+LOCAL_MODULE_DEBUG_ENABLE := true
+LOCAL_MODULE_PATH         := $(KERNEL_MODULES_OUT)
+include $(DLKM_DIR)/AndroidKernelModule.mk
+endif
 ###########################################################
 ifeq ($(call is-board-platform-in-list,msm8953 msm8937),true)
 include $(CLEAR_VARS)

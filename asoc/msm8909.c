@@ -1,4 +1,4 @@
-/* Copyright (c) 2015-2018, The Linux Foundation. All rights reserved.
+/* Copyright (c) 2015-2019, The Linux Foundation. All rights reserved.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 and
@@ -132,7 +132,7 @@ static inline struct snd_mask *param_to_mask(struct snd_pcm_hw_params *p, int n)
 	return &(p->masks[n - SNDRV_PCM_HW_PARAM_FIRST_MASK]);
 }
 
-static void param_set_mask(struct snd_pcm_hw_params *p, int n, unsigned bit)
+static void param_set_mask(struct snd_pcm_hw_params *p, int n, unsigned int bit)
 {
 	if (bit >= SNDRV_MASK_MAX)
 		return;
@@ -150,7 +150,7 @@ static int msm8909_dmic_event(struct snd_soc_dapm_widget *w,
 {
 	struct msm_asoc_mach_data *pdata = NULL;
 	int ret = 0;
-    struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
+	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 
 	pdata = snd_soc_card_get_drvdata(codec->component.card);
 	pr_debug("%s: event = %d\n", __func__, event);
@@ -531,7 +531,8 @@ static int msm_enable_dig_cdc_clk(struct snd_soc_codec *codec,
 				if (ret < 0) {
 					pr_err("%s: failed to enable CCLK\n",
 							__func__);
-					mutex_unlock(&pdata->cdc_int_mclk0_mutex);
+					mutex_unlock(
+					&pdata->cdc_int_mclk0_mutex);
 					return ret;
 				}
 				pr_debug("enabled digital codec core clk\n");
@@ -806,7 +807,7 @@ static int msm_mclk_event(struct snd_soc_dapm_widget *w,
 			      struct snd_kcontrol *kcontrol, int event)
 {
 	struct msm_asoc_mach_data *pdata = NULL;
-    struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
+	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 
 	pdata = snd_soc_card_get_drvdata(codec->component.card);
 	pr_debug("%s: event = %d\n", __func__, event);
@@ -897,8 +898,8 @@ static void msm_mi2s_snd_shutdown(struct snd_pcm_substream *substream)
 				ret);
 	if (atomic_read(&pdata->int_mclk0_rsc_ref) > 0) {
 		atomic_dec(&pdata->int_mclk0_rsc_ref);
-		pr_debug("%s: decrementing mclk_res_ref %d\n",
-				__func__, atomic_read(&pdata->int_mclk0_rsc_ref));
+		pr_debug("%s: decrementing mclk_res_ref %d\n", __func__,
+				atomic_read(&pdata->int_mclk0_rsc_ref));
 	}
 }
 
@@ -945,7 +946,7 @@ static int msm_prim_auxpcm_startup(struct snd_pcm_substream *substream)
 
 static void msm_prim_auxpcm_shutdown(struct snd_pcm_substream *substream)
 {
-	int ret= 0;
+	int ret = 0;
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_card *card = rtd->card;
 	struct snd_soc_codec *codec = rtd->codec;
@@ -1060,7 +1061,7 @@ static void msm_sec_mi2s_snd_shutdown(struct snd_pcm_substream *substream)
 					__func__, "sec_i2s");
 				return;
 		}
-    }
+	}
 	ret = msm_mi2s_sclk_ctl(substream, false);
 	if (ret < 0)
 		pr_err("%s:clock disable failed\n", __func__);
@@ -1220,7 +1221,7 @@ static void msm_quin_mi2s_snd_shutdown(struct snd_pcm_substream *substream)
 static int msm_audrx_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_codec *codec = rtd->codec;
-    struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
+	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
 	struct msm_asoc_mach_data *pdata = snd_soc_card_get_drvdata(rtd->card);
 	struct snd_card *card;
 
@@ -2462,6 +2463,7 @@ static int msm8909_asoc_machine_probe(struct platform_device *pdev)
 	int num_strings;
 	int ret, id, i, val;
 	struct resource	*muxsel;
+
 	pdata = devm_kzalloc(&pdev->dev,
 			sizeof(struct msm_asoc_mach_data), GFP_KERNEL);
 	if (!pdata)
@@ -2537,7 +2539,7 @@ parse_mclk_freq:
 		id = DEFAULT_MCLK_RATE;
 	}
 	pdata->mclk_freq = id;
-    card = msm8909_populate_sndcard_dailinks(&pdev->dev);
+	card = msm8909_populate_sndcard_dailinks(&pdev->dev);
 	dev_info(&pdev->dev, "default codec configured\n");
 	num_strings = of_property_count_strings(pdev->dev.of_node,
 			ext_pa);
@@ -2570,8 +2572,8 @@ parse_mclk_freq:
 
 	pdata->mi2s_gpio_p[QUAT_MI2S] = of_parse_phandle(pdev->dev.of_node,
 					"qcom,quat-mi2s-gpios", 0);
-    pdata->dmic_gpio_p = of_parse_phandle(pdev->dev.of_node,
-                    "qcom,cdc-dmic-gpios", 0);
+	pdata->dmic_gpio_p = of_parse_phandle(pdev->dev.of_node,
+					"qcom,cdc-dmic-gpios", 0);
 
 	ret = of_property_read_u32(pdev->dev.of_node,
 				  "qcom,msm-afe-clk-ver", &val);

@@ -16,10 +16,8 @@ AUDIO_SELECT  := CONFIG_SND_SOC_SDM450=m
 endif
 
 ifeq ($(call is-board-platform-in-list,msm8909),true)
-ifeq ($(BOARD_USES_8909_BG), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_BG_8909=m
 AUDIO_SELECT  += CONFIG_MSM_BG_GLINK=m
-endif
 endif
 
 AUDIO_CHIPSET := audio
@@ -74,7 +72,6 @@ include $(DLKM_DIR)/AndroidKernelModule.mk
 endif
 ###########################################################
 ifeq ($(strip $(AUDIO_FEATURE_ENABLED_DLKM_8909W)),true)
-ifeq ($(BOARD_USES_8909_BG), true)
 include $(CLEAR_VARS)
 LOCAL_MODULE              := $(AUDIO_CHIPSET)_bg_glink.ko
 LOCAL_MODULE_KBUILD_NAME  := bg_glink_dlkm.ko
@@ -82,7 +79,6 @@ LOCAL_MODULE_TAGS         := optional
 LOCAL_MODULE_DEBUG_ENABLE := true
 LOCAL_MODULE_PATH         := $(KERNEL_MODULES_OUT)
 include $(DLKM_DIR)/AndroidKernelModule.mk
-endif
 endif
 ###########################################################
 

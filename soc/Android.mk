@@ -16,13 +16,8 @@ AUDIO_SELECT  := CONFIG_SND_SOC_SDM450=m
 endif
 
 ifeq ($(call is-board-platform-in-list,msm8909),true)
-ifeq ($(BOARD_USES_8909_BG), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_BG_8909=m
-else
-ifeq ($(BOARD_USES_AUDIO_DIG_CDC), true)
 AUDIO_SELECT  += CONFIG_SND_SOC_8909_DIG_CDC=m
-endif
-endif
 endif
 
 AUDIO_CHIPSET := audio
