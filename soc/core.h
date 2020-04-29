@@ -1,1 +1,1 @@
-../../../../../kernel/msm-4.9/drivers/pinctrl/core.h
+/work/caozhiqiang/google-dir/private/msm-oppo-cw/drivers/pinctrl/core.h

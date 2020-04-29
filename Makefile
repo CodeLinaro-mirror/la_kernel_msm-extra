@@ -26,6 +26,8 @@ obj-m += dsp/codecs/
 obj-m += soc/
 obj-m += asoc/
 obj-m += asoc/codecs/
+obj-m += asoc/codecs/tfa98xx/
+
 ifeq ($(TARGET_SUPPORT), $(filter $(TARGET_SUPPORT), sdm670 qcs605))
 obj-m += asoc/codecs/wcd934x/
 endif
@@ -35,6 +37,8 @@ endif
 ifeq ($(TARGET_SUPPORT), $(filter $(TARGET_SUPPORT), sdm670 qcs605))
 obj-m += asoc/codecs/msm_sdw/
 endif
+
+
 
 all:
 	$(shell rm -fr $(shell pwd)/soc/core.h)
