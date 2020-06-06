@@ -36,5 +36,5 @@ include $(MY_LOCAL_PATH)/asoc/codecs/sdm660_cdc/Android.mk
 include $(MY_LOCAL_PATH)/asoc/codecs/msm_sdw/Android.mk
 endif
 
-#Nan.Zhong@PSW.MM.AudioDriver.Codec, 2020/01/14, Add for tfa9895 codec
+# PSW.MM.AudioDriver.Codec, 2020/01/14, Add for tfa9895 codec
 include $(MY_LOCAL_PATH)/asoc/codecs/tfa98xx/Android.mk

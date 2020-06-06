@@ -2024,16 +2024,13 @@ static struct snd_soc_dai_link msm8909_dai[] = {
 		.stream_name = "Quaternary MI2S Playback",
 		.cpu_dai_name = "msm-dai-q6-mi2s.3",
 		.platform_name = "msm-pcm-routing",
-		//#ifndef VENDOR_EDIT
-		//Nan.Zhong@PSW.MM.AudioDriver.Codec, 2020/01/20, Modify for tfa9895 codec
+		// PSW.MM.AudioDriver.Codec, 2020/01/20, Modify for tfa9895 codec
 		/*
 		.codec_dai_name = "snd-soc-dummy-dai",
 		.codec_name = "snd-soc-dummy",
 		*/
-		//#else /* VENDOR_EDIT */
 		.codec_dai_name = "tfa98xx-aif-2-34",
 		.codec_name = "tfa98xx.2-0034",
-		//#endif /* VENDOR_EDIT */
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.id = MSM_BACKEND_DAI_QUATERNARY_MI2S_RX,
@@ -2047,16 +2044,13 @@ static struct snd_soc_dai_link msm8909_dai[] = {
 		.stream_name = "Quaternary MI2S Capture",
 		.cpu_dai_name = "msm-dai-q6-mi2s.3",
 		.platform_name = "msm-pcm-routing",
-		//#ifndef VENDOR_EDIT
-		//Nan.Zhong@PSW.MM.AudioDriver.Codec, 2020/01/20, Modify for tfa9895 codec
+		// PSW.MM.AudioDriver.Codec, 2020/01/20, Modify for tfa9895 codec
 		/*
 		.codec_dai_name = "snd-soc-dummy-dai",
 		.codec_name = "snd-soc-dummy",
 		*/
-		//#else /* VENDOR_EDIT */
 		.codec_dai_name = "tfa98xx-aif-2-34",
 		.codec_name = "tfa98xx.2-0034",
-		//#endif /* VENDOR_EDIT */
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.id = MSM_BACKEND_DAI_QUATERNARY_MI2S_TX,

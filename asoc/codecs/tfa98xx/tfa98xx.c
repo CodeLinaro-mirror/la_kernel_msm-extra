@@ -478,10 +478,8 @@ static ssize_t tfa98xx_dbgfs_start_set(struct file *file,
         if (cal_profile < 0) {
            pr_warn("[0x%x] Calibration profile not found\n",
            tfa98xx->i2c->addr);
-//#ifdef VENDOR_EDIT 
-/*Xun.Ouyang@WSW.Audio.Kernel, 2019-09-21 add for tfa9895 no calibrate profile*/
+/* WSW.Audio.Kernel, 2019-09-21 add for tfa9895 no calibrate profile*/
             cal_profile = 0;
-//#endif
        }
        ret = tfa98xx_tfa_start(tfa98xx, cal_profile, tfa98xx->vstep);
     }
