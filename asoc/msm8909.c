@@ -1251,7 +1251,7 @@ static int msm_audrx_init(struct snd_soc_pcm_runtime *rtd)
 				 __func__);
 	}
 	pdata->codec_root = codec_root;
-	msm_dig_codec_info_create_codec_entry(codec_root, codec);
+	//msm_dig_codec_info_create_codec_entry(codec_root, codec);
 	return 0;
 }
 
