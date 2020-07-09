@@ -1984,8 +1984,9 @@ static struct snd_soc_dai_link msm8909_dai[] = {
 		.async_ops = ASYNC_DPCM_SND_SOC_PREPARE |
 			ASYNC_DPCM_SND_SOC_HW_PARAMS,
 		.id = MSM_BACKEND_DAI_PRI_MI2S_RX,
-		.be_hw_params_fixup = msm_mi2s_rx_be_hw_params_fixup,
-		.ops = &msm8909_mi2s_be_ops,
+                //Delete by ouyangxun,when CVE2017-0609 test the watch will crash
+		//.be_hw_params_fixup = msm_mi2s_rx_be_hw_params_fixup,
+		//.ops = &msm8909_mi2s_be_ops,
 		.ignore_suspend = 1,
 	},
 	{
